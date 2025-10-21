@@ -1,0 +1,47 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>org.example</groupId>
+    <artifactId>api-management-system</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+    <name>api-management-system</name>
+    <description>API Management System using Spring Boot</description>
+
+    <!-- 列出子模組 -->
+    <modules>
+        <module>gateway</module>
+        <!-- 之後可以加 user-service、collection-service、common-lib ... -->
+    </modules>
+
+    <properties>
+        <java.version>21</java.version>
+        <spring-boot.version>3.2.5</spring-boot.version>
+        <spring-cloud.version>2023.0.4</spring-cloud.version> <!-- Boot 3.2.x 對應 -->
+    </properties>
+
+    <!-- 統一管理版本（子模組不用重複寫版本號） -->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>${spring-boot.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-dependencies</artifactId>
+                <version>${spring-cloud.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <!-- 父 POM 不放實際 dependencies／plugins（避免跟子模組性質混淆） -->
+</project>
+
